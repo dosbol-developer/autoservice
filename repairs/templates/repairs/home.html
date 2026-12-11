@@ -1,0 +1,86 @@
+{% extends "repairs/base.html" %}
+{% load static %}
+
+{% block title %}Басты бет · AutoService{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Автосервис Басқару Панелі (Dashboard)</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary p-3">
+            <h6 class="card-title mb-1">Жалпы жөндеулер</h6>
+            <h2 class="fw-bold mb-0">{{ total_repairs }}</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success p-3">
+            <h6 class="card-title mb-1">Жалпы түсім</h6>
+            <h2 class="fw-bold mb-0">{{ total_revenue }} ₸</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning p-3">
+            <h6 class="card-title mb-1">Жөнделуде</h6>
+            <h2 class="fw-bold mb-0">{{ in_progress }}</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info p-3">
+            <h6 class="card-title mb-1">Бірегей көліктер</h6>
+            <h2 class="fw-bold mb-0">{{ unique_cars }}</h2>
+        </div>
+    </div>
+</div>
+
+{% if charts %}
+<div class="row g-4 mb-4">
+    {% for key, path in charts.items %}
+    <div class="col-md-6">
+        <div class="card p-3 bg-white">
+            <img class="img-fluid" src="{% static path %}?v={{ stamp }}" alt="{{ key }}">
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="card p-3 mb-4 bg-white">
+    <h4 class="mb-3">Ұзақ жөндеулер (ТОП-5, 8+ сағат)</h4>
+    <div class="table-responsive">
+        {{ long_table|safe }}
+    </div>
+</div>
+
+<div class="card p-3 bg-white">
+    <h4 class="mb-3">Соңғы қабылданған көліктер</h4>
+    <table class="table table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Көлік коды</th>
+                <th>Қызмет түрі</th>
+                <th>Уақыт (сағ)</th>
+                <th>Құны (₸)</th>
+                <th>Мәртебесі</th>
+                <th>Тексерілді</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in latest %}
+            <tr>
+                <td><a href="{% url 'repair_detail' r.pk %}">{{ r.car_code }}</a></td>
+                <td>{{ r.get_service_type_display }}</td>
+                <td>{{ r.hours }}</td>
+                <td>{{ r.cost }}</td>
+                <td>{{ r.get_status_display }}</td>
+                <td>{% if r.is_reviewed %}✔{% else %}-{% endif %}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center text-muted py-3">Жазбалар әлі жоқ. Алдымен CSV жүктеңіз.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

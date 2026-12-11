@@ -1,0 +1,82 @@
+{% extends "repairs/base.html" %}
+
+{% block title %}Жөндеулер тізімі · AutoService{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Жөндеу жұмыстарының тізімі</h1>
+
+<form method="get" class="card p-3 mb-4 bg-white">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label">Қызмет түрі бойынша</label>
+            <select name="service_type" class="form-select">
+                <option value="">Барлық қызметтер</option>
+                <option value="DIAGNOSTICS" {% if selected_service == "DIAGNOSTICS" %}selected{% endif %}>Диагностика</option>
+                <option value="ENGINE" {% if selected_service == "ENGINE" %}selected{% endif %}>Қозғалтқыш жөндеу</option>
+                <option value="CHASSIS" {% if selected_service == "CHASSIS" %}selected{% endif %}>Жүріс бөлігі (Ходовая)</option>
+                <option value="BODYWORK" {% if selected_service == "BODYWORK" %}selected{% endif %}>Шанақ жұмыстары</option>
+                <option value="OIL_CHANGE" {% if selected_service == "OIL_CHANGE" %}selected{% endif %}>Май және сүзгі ауыстыру</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Мәртебесі бойынша</label>
+            <select name="status" class="form-select">
+                <option value="">Барлық мәртебелер</option>
+                <option value="ACCEPTED" {% if selected_status == "ACCEPTED" %}selected{% endif %}>Қабылданды</option>
+                <option value="IN_PROGRESS" {% if selected_status == "IN_PROGRESS" %}selected{% endif %}>Жөнделуде</option>
+                <option value="COMPLETED" {% if selected_status == "COMPLETED" %}selected{% endif %}>Аяқталды</option>
+                <option value="CANCELLED" {% if selected_status == "CANCELLED" %}selected{% endif %}>Бас тартылды</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary me-2">Сүзу</button>
+            <a href="{% url 'repair_list' %}" class="btn btn-outline-secondary">Тазарту</a>
+        </div>
+    </div>
+</form>
+
+<div class="card p-3 bg-white">
+    <table class="table table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Көлік коды</th>
+                <th>Қызмет түрі</th>
+                <th>Уақыт (сағ)</th>
+                <th>Құны (₸)</th>
+                <th>Мәртебесі</th>
+                <th>Қабылданған уақыты</th>
+                <th>Тексерілді</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in page_obj %}
+            <tr>
+                <td><a href="{% url 'repair_detail' r.pk %}">{{ r.car_code }}</a></td>
+                <td>{{ r.get_service_type_display }}</td>
+                <td>{{ r.hours }}</td>
+                <td>{{ r.cost }}</td>
+                <td>{{ r.get_status_display }}</td>
+                <td>{{ r.accepted_at|date:"Y-m-d H:i" }}</td>
+                <td>{% if r.is_reviewed %}✔{% else %}-{% endif %}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7" class="text-center text-muted py-3">Жазбалар табылмады.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if page_obj.has_other_pages %}
+    <nav class="mt-3">
+        <ul class="pagination justify-content-center mb-0">
+            {% if page_obj.has_previous %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&service_type={{ selected_service|default:'' }}&status={{ selected_status|default:'' }}">Алдыңғы</a></li>
+            {% endif %}
+            <li class="page-item active"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+            {% if page_obj.has_next %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&service_type={{ selected_service|default:'' }}&status={{ selected_status|default:'' }}">Келесі</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

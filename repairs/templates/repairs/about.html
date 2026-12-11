@@ -1,0 +1,15 @@
+{% extends "repairs/base.html" %}
+
+{% block title %}Жоба туралы · AutoService{% endblock %}
+
+{% block content %}
+<div class="card p-4 bg-white">
+    <h1 class="mb-3">AutoService — Автосервис жұмыстарын талдау жүйесі</h1>
+    <p>Бұл веб-қосымша автосервистегі жөндеу тапсырыстарын есепке алу, CSV деректерді тазарту, қызмет түрлері бойынша түсім мен апта күні жүктемесін Pandas арқылы талдау және Matplotlib графиктерін салуға арналған.</p>
+    <ul>
+        <li><strong>Негізгі модель:</strong> <code>Repair</code> (car_code, service_type, status, accepted_at, hours, cost, is_reviewed)</li>
+        <li><strong>Талдау және визуализация:</strong> Қызмет түрі бойынша түсім, ұзақ жөндеулер тізімі және апта күні бойынша жүктеме графигі</li>
+        <li><strong>Әкімшілік басқару:</strong> Django Admin панелі арқылы сүзу, іздеу және жаппай тексеру</li>
+    </ul>
+</div>
+{% endblock %}

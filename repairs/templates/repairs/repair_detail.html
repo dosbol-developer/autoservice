@@ -1,0 +1,21 @@
+{% extends "repairs/base.html" %}
+
+{% block title %}{{ repair.car_code }} · AutoService{% endblock %}
+
+{% block content %}
+<div class="card p-4 bg-white">
+    <h2 class="mb-3">Жөндеу жазбасы №{{ repair.pk }} — {{ repair.car_code }}</h2>
+    <table class="table table-bordered">
+        <tr><th style="width: 240px;">Көлік коды</th><td>{{ repair.car_code }}</td></tr>
+        <tr><th>Қызмет түрі</th><td>{{ repair.get_service_type_display }}</td></tr>
+        <tr><th>Мәртебесі</th><td>{{ repair.get_status_display }}</td></tr>
+        <tr><th>Қабылданған уақыты</th><td>{{ repair.accepted_at|date:"Y-m-d H:i" }}</td></tr>
+        <tr><th>Жұмсалған уақыт</th><td>{{ repair.hours }} сағат</td></tr>
+        <tr><th>Жөндеу құны</th><td>{{ repair.cost }} ₸</td></tr>
+        <tr><th>Әкімші тексерді ме?</th><td>{% if repair.is_reviewed %}Иә (Тексерілген){% else %}Жоқ{% endif %}</td></tr>
+    </table>
+    <div class="mt-3">
+        <a href="{% url 'repair_list' %}" class="btn btn-secondary">Тізімге оралу</a>
+    </div>
+</div>
+{% endblock %}

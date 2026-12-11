@@ -1,0 +1,59 @@
+{% extends "repairs/base.html" %}
+
+{% block title %}Pandas Талдау · AutoService{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Автосервис деректерін талдау (Pandas)</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card p-3 bg-white text-center">
+            <span class="text-muted">Жалпы жөндеу</span>
+            <h3 class="fw-bold mb-0">{{ stats.total }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 bg-white text-center">
+            <span class="text-muted">Жалпы түсім</span>
+            <h3 class="fw-bold text-success mb-0">{{ stats.revenue }} ₸</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 bg-white text-center">
+            <span class="text-muted">Орташа ұзақтығы</span>
+            <h3 class="fw-bold mb-0">{{ stats.avg_hours }} сағ</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 bg-white text-center">
+            <span class="text-muted">Жөнделуде</span>
+            <h3 class="fw-bold text-warning mb-0">{{ stats.in_progress }}</h3>
+        </div>
+    </div>
+</div>
+
+<div class="card p-3 mb-4 bg-white">
+    <h4 class="mb-3">Қызмет түрі бойынша түсім</h4>
+    {{ service_table|safe }}
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card p-3 bg-white h-100">
+            <h4 class="mb-3">Апта күні бойынша жүктеме</h4>
+            {{ weekday_table|safe }}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3 bg-white h-100">
+            <h4 class="mb-3">Мәртебелер бойынша үлес</h4>
+            {{ status_table|safe }}
+        </div>
+    </div>
+</div>
+
+<div class="card p-3 bg-white">
+    <h4 class="mb-3">Ұзақ жөндеулер тізімі (8 сағаттан жоғары)</h4>
+    {{ long_table|safe }}
+</div>
+{% endblock %}

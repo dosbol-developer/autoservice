@@ -1,0 +1,37 @@
+{% extends "repairs/base.html" %}
+
+{% block title %}CSV жүктеу · AutoService{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">CSV деректерді жүктеу және тазарту</h1>
+
+<div class="card p-4 bg-white mb-4">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label fw-bold">{{ form.csv_file.label }}</label>
+            {{ form.csv_file }}
+        </div>
+        <div class="form-check mb-3">
+            {{ form.clear_existing }}
+            <label class="form-check-label">{{ form.clear_existing.label }}</label>
+        </div>
+        <button type="submit" class="btn btn-primary">Жүктеу және тазарту</button>
+    </form>
+</div>
+
+{% if report %}
+<div class="card p-4 bg-white">
+    <h4 class="mb-3">Тазарту есебі</h4>
+    <ul class="list-group">
+        <li class="list-group-item d-flex justify-content-between"><span>Барлық шикі жолдар:</span><strong>{{ report.total_raw }}</strong></li>
+        <li class="list-group-item d-flex justify-content-between"><span>Бос міндетті өрістер:</span><strong>{{ report.empty_fields }}</strong></li>
+        <li class="list-group-item d-flex justify-content-between"><span>Қате қызмет/мәртебе:</span><strong>{{ report.invalid_choices }}</strong></li>
+        <li class="list-group-item d-flex justify-content-between"><span>Қате сандар (hours/cost):</span><strong>{{ report.invalid_numbers }}</strong></li>
+        <li class="list-group-item d-flex justify-content-between"><span>Қате уақыт форматы:</span><strong>{{ report.invalid_timestamps }}</strong></li>
+        <li class="list-group-item d-flex justify-content-between"><span>Дубликаттар:</span><strong>{{ report.duplicates }}</strong></li>
+        <li class="list-group-item list-group-item-success d-flex justify-content-between"><span>Базаға сақталған жарамды жолдар:</span><strong>{{ report.saved }}</strong></li>
+    </ul>
+</div>
+{% endif %}
+{% endblock %}

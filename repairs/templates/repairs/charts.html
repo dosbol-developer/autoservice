@@ -1,0 +1,22 @@
+{% extends "repairs/base.html" %}
+{% load static %}
+
+{% block title %}Графиктер · AutoService{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Статистикалық графиктер (Matplotlib)</h1>
+
+{% if charts %}
+<div class="row g-4">
+    {% for key, path in charts.items %}
+    <div class="col-md-6">
+        <div class="card p-3 bg-white">
+            <img class="img-fluid" src="{% static path %}?v={{ stamp }}" alt="{{ key }}">
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">Графиктер салу үшін алдымен CSV файл жүктеңіз.</div>
+{% endif %}
+{% endblock %}
